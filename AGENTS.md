@@ -90,14 +90,21 @@ with pre-built CLI binaries (`.github/workflows/release.yml`).
    five-target build matrix, nothing published) when the PR touches
    the CLI, `core`, manifests or the release workflow.
 3. Squash-merge. Wait for CI and the Cloudflare deploy on `main`.
-4. Tag **the squash commit on main** with a **signed** tag (the
-   workflow rejects tags that are unsigned, signed by a key missing
-   from `.github/trusted-signers`, or not reachable from `main`):
+4. Tag **the squash commit on main** with a **PGP-signed** tag (the
+   workflow rejects tags that are unsigned, SSH-signed, signed by a key
+   missing from `.github/trusted-signers.asc`, or not reachable from
+   `main`):
 
    ```bash
    git fetch origin
    git tag -s vX.Y.Z "$(git rev-parse origin/main)" -m "release: X.Y.Z"
    git push origin vX.Y.Z
+   ```
+
+   To verify a tag locally against the allow-list:
+
+   ```bash
+   GNUPGHOME=$(mktemp -d) sh -c 'gpg --import .github/trusted-signers.asc && git -c gpg.format=openpgp verify-tag --raw vX.Y.Z'
    ```
 
 5. Wait for the `release` workflow: it checks the tag, builds and
