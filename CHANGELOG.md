@@ -32,6 +32,12 @@ project adheres to [Semantic Versioning](https://semver.org/).
   the known false positives (`concurrency.queue`, the
   `macos-15-intel` runner).
 
+### Changed
+
+- Release tags must be PGP-signed (`.github/trusted-signers.asc`); SSH
+  signature verification and `.github/trusted-signers` have been removed
+  from `release.yml`.
+
 ### Fixed
 
 - Web: every asset URL carries the commit as well as the version
